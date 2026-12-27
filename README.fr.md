@@ -24,6 +24,8 @@ Tous ces nombres sont les valeurs connues dans la littérature : c'est le test d
 
 ## Utilisation
 
+**Télécharger :** [dernière version](https://github.com/glime32/pavages-dlx/releases/latest), déjà compilé pour Linux x86-64.
+
 ```sh
 make
 ./pavages 6x10                      # une solution dessinée + le décompte
