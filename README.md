@@ -24,7 +24,7 @@ All these numbers are the known values from the literature: they are the program
 
 ## Usage
 
-**Download:** [latest release](https://github.com/glime32/pavages-dlx/releases/latest), built for Linux x86-64.
+**Download:** [latest release](https://github.com/glime32/pavages-dlx/releases/latest), built for Linux (binary, AppImage) and Windows, x86-64.
 
 Option names are French: `--afficher` = show, `--sans-astuce` = without the trick.
 

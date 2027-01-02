@@ -23,6 +23,12 @@
 #include <string.h>
 #include <time.h>
 #include <unistd.h>
+#ifdef _WIN32
+#define WIN32_LEAN_AND_MEAN
+#include <windows.h>
+#endif
+
+#define VERSION "1.1.0"
 
 static void meurt(const char *m) {
     fprintf(stderr, "pavages : %s\n", m);
@@ -527,12 +533,13 @@ static char *lit_fichier(const char *chemin) {
     char *b = alloue(cap);
     int c;
     while ((c = fgetc(f)) != EOF) {
+        if (c == '\r') continue; /* fichiers écrits sous Windows */
         if (n + 2 > cap) b = agrandit(b, cap *= 2);
         b[n++] = (char)c;
     }
     b[n] = 0;
     fclose(f);
-    while (n && (b[n - 1] == '\n' || b[n - 1] == '\r')) b[--n] = 0;
+    while (n && b[n - 1] == '\n') b[--n] = 0;
     return b;
 }
 
@@ -540,6 +547,18 @@ static char *rectangle(int l, int h) {
     char *t = alloue((size_t)(l + 1) * h + 1), *p = t;
     for (int y = 0; y < h; y++) { memset(p, '#', l); p += l; *p++ = '\n'; }
     return t;
+}
+
+/* des couleurs seulement dans un terminal qui les comprend */
+static int console_couleurs(void) {
+#ifdef _WIN32
+    HANDLE h = GetStdHandle(STD_OUTPUT_HANDLE);
+    DWORD mode;
+    SetConsoleOutputCP(CP_UTF8);
+    return GetConsoleMode(h, &mode) && SetConsoleMode(h, mode | 4 /* séquences ANSI */);
+#else
+    return isatty(1);
+#endif
 }
 
 static double maintenant(void) {
@@ -551,8 +570,12 @@ static double maintenant(void) {
 int main(int argc, char **argv) {
     const char *quoi = "6x10", *svg = NULL;
     int afficher = 1, briser = 1;
+    couleurs = console_couleurs();
     for (int i = 1; i < argc; i++) {
-        if (!strcmp(argv[i], "--afficher") && i + 1 < argc) afficher = atoi(argv[++i]);
+        if (!strcmp(argv[i], "--version")) {
+            puts("pavages " VERSION);
+            return 0;
+        } else if (!strcmp(argv[i], "--afficher") && i + 1 < argc) afficher = atoi(argv[++i]);
         else if (!strcmp(argv[i], "--sans-astuce")) briser = 0;
         else if (!strcmp(argv[i], "--svg") && i + 1 < argc) svg = argv[++i];
         else if (!strcmp(argv[i], "-h") || !strcmp(argv[i], "--aide")) {
@@ -568,7 +591,6 @@ int main(int argc, char **argv) {
         } else quoi = argv[i];
     }
     genere_mats();
-    couleurs = isatty(1);
     char *texte;
     int prof = 1;
     int l, h;
