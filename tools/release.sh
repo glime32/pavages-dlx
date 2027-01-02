@@ -34,5 +34,5 @@ pack() {
 pack dist/src dist/source.tar.gz
 pack dist/linux dist/linux.tar.gz
 cd dist/windows
-find . -type f -exec touch -d 1980-01-02 {} +
+find . -exec touch -d 1980-01-02 {} +
 python3 -I -m zipfile -c ../windows.zip *
