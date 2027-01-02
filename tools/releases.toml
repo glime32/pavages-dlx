@@ -1,0 +1,18 @@
+# Table for releases.py: RELEASES_TABLE=tools/releases.toml python3 releases.py construire pavages-dlx
+[refus]
+
+[lots]
+
+[pavages-dlx]
+type = "commande"
+version = "1.1.0"
+compiler = "sh tools/release.sh"
+fichiers = { "dist/linux.tar.gz" = "pavages-dlx-{v}-linux-x86_64.tar.gz", "dist/windows.zip" = "pavages-dlx-{v}-windows-x86_64.zip", "dist/source.tar.gz" = "pavages-dlx-{v}.tar.gz" }
+en = "A tiling solver: pentominoes, any shape you draw, and the Soma cube in 3D."
+fr = "Un solveur de pavages : pentominos, n'importe quelle forme dessinée, et le cube Soma en 3D."
+pose = ["./pavages 6x10", "./pavages formes/coeur.txt", "./pavages soma --svg soma.svg"]
+fichier_en = "the program, built for any Linux x86-64"
+fichier_fr = "le programme compilé, pour tout Linux x86-64"
+verifie_en = "Checked: `tests.sh`, the known number of solutions for each board."
+verifie_fr = "Vérifié : `tests.sh`, le nombre connu de solutions de chaque plateau."
+essai = "bash tests.sh"
