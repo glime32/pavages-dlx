@@ -1,0 +1,26 @@
+# Maintainer: glime32 <205535516+glime32@users.noreply.github.com>
+pkgname=pavages-dlx
+pkgver=1.1.0
+pkgrel=0
+pkgdesc="Tiling puzzle solver (pentominoes, Soma cube) with Dancing Links"
+url="https://github.com/glime32/pavages-dlx"
+arch="all"
+license="MIT"
+checkdepends="bash"
+source="$url/releases/download/v$pkgver/$pkgname-$pkgver.tar.gz"
+
+build() {
+	make
+}
+
+check() {
+	make check
+}
+
+package() {
+	make DESTDIR="$pkgdir" PREFIX=/usr install
+}
+
+sha512sums="
+c4555e9f08cfaffed343dcec8ec2ebb354b19e32b54bbf76e34143b899da21c7d6605857dc96f30224895952e9ce21c9e0b92d2a329a058798c5cfc8f305a099  pavages-dlx-1.1.0.tar.gz
+"

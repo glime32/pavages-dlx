@@ -1,0 +1,13 @@
+PackageIdentifier: glime32.pavages-dlx
+PackageVersion: 1.1.0
+InstallerType: zip
+NestedInstallerType: portable
+NestedInstallerFiles:
+  - RelativeFilePath: pavages.exe
+    PortableCommandAlias: pavages
+Installers:
+  - Architecture: x64
+    InstallerUrl: https://github.com/glime32/pavages-dlx/releases/download/v1.1.0/pavages-dlx-1.1.0-windows-x86_64.zip
+    InstallerSha256: 7188316E6C9F4CB49AB06F5A25FD46988A942DC2F4BF6A0B96459B6B2216C541
+ManifestType: installer
+ManifestVersion: 1.6.0

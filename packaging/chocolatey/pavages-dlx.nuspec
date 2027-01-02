@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
+  <metadata>
+    <id>pavages-dlx</id>
+    <version>1.1.0</version>
+    <title>pavages-dlx</title>
+    <authors>glime32</authors>
+    <owners>glime32</owners>
+    <projectUrl>https://github.com/glime32/pavages-dlx</projectUrl>
+    <licenseUrl>https://github.com/glime32/pavages-dlx/blob/main/LICENSE</licenseUrl>
+    <packageSourceUrl>https://github.com/glime32/pavages-dlx/tree/main/packaging/chocolatey</packageSourceUrl>
+    <projectSourceUrl>https://github.com/glime32/pavages-dlx</projectSourceUrl>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <tags>puzzle pentomino soma dancing-links cli</tags>
+    <summary>Tiling puzzle solver with Dancing Links</summary>
+    <description>Finds every tiling of a board with the twelve pentominoes or the Soma cube, using Knuth's Algorithm X and Dancing Links.</description>
+  </metadata>
+  <files>
+    <file src="tools\**" target="tools" />
+  </files>
+</package>

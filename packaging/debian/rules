@@ -1,0 +1,7 @@
+#!/usr/bin/make -f
+%:
+	dh $@
+
+override_dh_auto_install:
+	$(MAKE) DESTDIR=$(CURDIR)/debian/pavages-dlx PREFIX=/usr install
+	rm -r debian/pavages-dlx/usr/share/licenses

@@ -1,0 +1,11 @@
+PackageIdentifier: glime32.pavages-dlx
+PackageVersion: 1.1.0
+PackageLocale: en-US
+Publisher: glime32
+PackageName: pavages-dlx
+License: MIT
+LicenseUrl: https://github.com/glime32/pavages-dlx/blob/main/LICENSE
+PackageUrl: https://github.com/glime32/pavages-dlx
+ShortDescription: Tiling puzzle solver (pentominoes, Soma cube) with Dancing Links
+ManifestType: defaultLocale
+ManifestVersion: 1.6.0

@@ -1,0 +1,13 @@
+pkgbase = pavages-dlx
+	pkgdesc = Tiling puzzle solver (pentominoes, Soma cube) with Dancing Links
+	pkgver = 1.1.0
+	pkgrel = 1
+	url = https://github.com/glime32/pavages-dlx
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	depends = glibc
+	source = https://github.com/glime32/pavages-dlx/releases/download/v1.1.0/pavages-dlx-1.1.0.tar.gz
+	sha256sums = 9bb1c8c04eab6133ca38d501a3733b44c6fc165f0f50af4d4632668747d98863
+
+pkgname = pavages-dlx
